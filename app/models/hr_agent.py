@@ -15,5 +15,6 @@ class HrChatHistory(Base):
     chat_history = Column(MutableList.as_mutable(ARRAY(JSONB)), default=[])
     name = Column(String, nullable=False)
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"))
+    agent_type =Column(String, nullable=True)
     created_at = Column(DateTime(timezone=True), default=datetime.datetime.now(datetime.timezone.utc))
     updated_at = Column(DateTime(timezone=True), default=datetime.datetime.now(datetime.timezone.utc))

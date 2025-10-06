@@ -38,7 +38,7 @@ async def coo_agent_chat(id: int, websocket: WebSocket):
     while True:
         try:
             data = await websocket.receive_text()
-
+            
             async with get_async_db() as db:
                 chat = await db.get(CooChatHistory, id)
                 if not chat:
@@ -92,7 +92,9 @@ async def new_coo_agent_chat(websocket: WebSocket):
         
     while True:
         try:
-            data = await websocket.receive_text()
+            data = await websocket.receive_json()
+            
+            data = data.get("message")
             
             chat_name = await summarizing_initial_chat(data)
 
